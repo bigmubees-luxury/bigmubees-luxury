@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #080808;
+            color: #f5f0e6;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            width: min(1400px, 96%);
+            margin: 38px auto;
+        }
+
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(214,173,88,.3);
+        }
+
+        h1 {
+            color: #d6ad58;
+            font-size: clamp(24px, 4vw, 34px);
+            letter-spacing: 1px;
+            margin: 0 0 10px;
+        }
+
+        .orders-header p {
+            color: #aaa49a;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            color: #080808;
+            background: linear-gradient(135deg, #f0d28c, #c49a43);
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .orders-card {
+            background: linear-gradient(145deg, #191816, #101010);
+            border: 1px solid rgba(214,173,88,.25);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.3);
+        }
+
+        #ordersMessage {
+            color: #d6ad58;
+            margin: 0 0 20px;
+            line-height: 1.6;
+        }
+
+        .orders-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1200px;
+            border-collapse: collapse;
+        }
+
+        th {
+            color: #f0d28c;
+            background: #242018;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 12px;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            color: #e5e0d6;
+            border-bottom: 1px solid rgba(214,173,88,.14);
+            font-size: 13px;
+            line-height: 1.6;
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: rgba(214,173,88,.045);
+        }
+
+        td a {
+            color: #f0d28c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        td a:hover {
+            text-decoration: underline;
+        }
+
+        td button {
+            padding: 9px 12px;
+            margin: 3px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #f0d28c, #c49a43);
+            color: #080808;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        td button:hover {
+            filter: brightness(1.1);
+        }
+
+        td button:nth-of-type(2) {
+            background: #8d2929;
+            color: white;
+        }
+
+        td select {
+            max-width: 130px;
+            padding: 9px;
+            margin: 3px;
+            border-radius: 5px;
+            border: 1px solid rgba(214,173,88,.4);
+            background: #0b0b0b;
+            color: #f5f0e6;
+        }
+
+        @media (max-width: 600px) {
+            .admin-container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .orders-card {
+                padding: 16px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="admin-container">
+
+        <header class="orders-header">
+            <div>
+                <h1>ORDER MANAGEMENT</h1>
+                <p>Review fashion purchases, payment evidence and manage deliveries.</p>
+            </div>
+
+            <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+        </header>
+
+        <section class="orders-card">
+            <p id="ordersMessage">Loading orders...</p>
+
+            <div class="orders-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MEMBER</th>
+                            <th>PRODUCTS</th>
+                            <th>ORDER TYPE</th>
+                            <th>DELIVERY DETAILS</th>
+                            <th>TOTAL</th>
+                            <th>PAYMENT</th>
+                            <th>RECEIPT</th>
+                            <th>ORDER STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTableBody">
+                        <tr>
+                            <td colspan="9">Loading orders...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-orders.js"></script>
+</body>
+</html>

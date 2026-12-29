@@ -1,0 +1,17 @@
+﻿node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+dist/
+
+*.backup
+
+*before-*
+*.before-*
+*damaged-backup*
+*.backup*
+*.htmlcode

@@ -1,0 +1,190 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Savings Plan | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+    body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 25px 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+            radial-gradient(ellipse at top, #211b0d 0%, #090909 55%);
+        color: #f5f0e6;
+        font-family: "Segoe UI", Arial, sans-serif;
+        box-sizing: border-box;
+    }
+
+    .plan-container {
+        width: 100%;
+        max-width: 580px;
+        margin: 30px auto;
+        padding: 38px;
+        box-sizing: border-box;
+        background: linear-gradient(145deg, #191816, #101010);
+        border: 1px solid rgba(225, 187, 79, .65);
+        border-radius: 18px;
+        box-shadow: 0 18px 55px rgba(0, 0, 0, .55),
+                    0 0 25px rgba(212, 175, 55, .07);
+    }
+
+    .plan-container h1 {
+        margin: 0 0 16px;
+        text-align: center;
+        font-size: clamp(23px, 4vw, 30px);
+        font-weight: 800;
+        letter-spacing: .7px;
+        background: linear-gradient(110deg, #f8df9b, #d4af37, #fff0bd);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .plan-container p {
+        color: #d2ccc0;
+        line-height: 1.8;
+        font-size: 14px;
+    }
+
+    .plan-container label {
+        display: block;
+        margin: 25px 0 10px;
+        color: #e4c46e;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .4px;
+    }
+
+    .plan-container select {
+        display: block;
+        width: 100%;
+        min-height: 52px;
+        padding: 14px 16px;
+        background: #201f1c;
+        color: #fff;
+        border: 1px solid #75602c;
+        border-radius: 9px;
+        font-size: 14px;
+        outline: none;
+        box-sizing: border-box;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .plan-container select:focus {
+        border-color: #e5bd50;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, .13);
+    }
+
+    .plan-container button {
+        display: block;
+        width: 100%;
+        min-height: 50px;
+        padding: 14px 20px;
+        margin-top: 22px;
+        background: linear-gradient(135deg, #f4d47e, #d4af37, #b58b25);
+        color: #171208;
+        border: 1px solid #f3d98e;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .7px;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(212, 175, 55, .15);
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .plan-container button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 24px rgba(212, 175, 55, .28);
+    }
+
+    .plan-container button:disabled {
+        opacity: .65;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .plan-links {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .plan-links a {
+        color: #e3c36b;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color .2s;
+    }
+
+    .plan-links a:hover {
+        color: #fff0bd;
+        text-decoration: underline;
+    }
+
+    #planMessage {
+        text-align: center;
+        margin-top: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+        .plan-container {
+            padding: 25px 20px;
+            margin: 15px auto;
+            border-radius: 14px;
+        }
+
+        .plan-container h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <div class="plan-container">
+
+        <h1>CHANGE SAVINGS PLAN</h1>
+
+        <p>
+            Choose another active savings plan that suits your budget.
+            Your previous approved contributions will remain unchanged.
+            Your new plan will apply to future contributions.
+        </p>
+
+        <form id="changePlanForm">
+
+            <label for="plan">Select New Savings Plan</label>
+
+            <select id="plan" required>
+                <option value="">Loading available plans...</option>
+            </select>
+
+            <button type="submit" id="changePlanButton">
+                UPDATE SAVINGS PLAN
+            </button>
+
+            <p id="planMessage"></p>
+
+        </form>
+
+        <div class="plan-links">
+            <a href="dashboard.html">Back to Dashboard</a>
+        </div>
+
+    </div>
+
+    <script src="../js/change-plan.js"></script>
+
+</body>
+</html>
+

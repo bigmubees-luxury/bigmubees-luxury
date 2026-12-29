@@ -1,0 +1,360 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #090909;
+            color: white;
+            margin: 0;
+        }
+
+        .dashboard {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h1 {
+            color: #d4af37;
+        }
+
+        .logout-btn, .action-btn {
+            background: #d4af37;
+            color: #111;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: #151515;
+            border: 1px solid #8e7220;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .summary-card h3 {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        .summary-card h2 {
+            color: #d4af37;
+            font-size: 25px;
+        }
+
+        .dashboard-section {
+            background: #151515;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #333;
+        }
+
+        .dashboard-section h2 {
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        #paymentReminder {
+            display: none;
+            background: #392c0b;
+            border: 1px solid #d4af37;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .progress-track {
+            background: #333;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #d4af37;
+            height: 100%;
+            width: 0%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            color: #d4af37;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        @media(max-width: 600px) {
+            .dashboard {
+                padding: 20px 12px;
+            }
+
+            .dashboard-header {
+                align-items: flex-start;
+            }
+
+            .summary-card h2 {
+                font-size: 21px;
+            }
+
+            .dashboard-section {
+                padding: 16px;
+            }
+        }
+    
+        /* Dashboard text and button spacing correction */
+        .dashboard-section {
+            display: flow-root;
+            padding: 25px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .dashboard-section h2 {
+            margin: 0 0 16px;
+            line-height: 1.4;
+        }
+
+        .dashboard-section p {
+            display: block;
+            margin: 0 0 14px;
+            line-height: 1.7;
+            overflow-wrap: break-word;
+        }
+
+        .dashboard-section .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 8px;
+            min-height: 44px;
+            line-height: 1.3;
+            box-sizing: border-box;
+        }
+
+        .dashboard-section .summary-grid {
+            margin-top: 18px;
+            margin-bottom: 22px;
+        }
+
+        .dashboard-section .table-wrapper {
+            margin-top: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-section {
+                padding: 18px;
+            }
+
+            .dashboard-section p {
+                margin-bottom: 16px;
+            }
+
+            .dashboard-section .action-btn {
+                margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="dashboard">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>MEMBER DASHBOARD</h1>
+                <p class="welcome-message">WELCOME BACK, <span id="memberName">MEMBER</span>!</p>
+            </div>
+
+            <button class="logout-btn" id="logoutButton">LOG OUT</button>
+        </header>
+
+        <section id="paymentReminder">
+            <h3>Weekly Payment Reminder</h3>
+            <p id="reminderMessage"></p>
+            <a href="../payment.html" class="action-btn">MAKE PAYMENT</a>
+        </section>
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <h3>TOTAL APPROVED SAVINGS</h3>
+                <h2 id="totalSavings">â‚¦0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>WEEKLY CONTRIBUTION</h3>
+                <h2 id="weeklyAmount">â‚¦0</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>APPROVED WEEKS</h3>
+                <h2 id="approvedWeeks">0 / 28</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>PENDING PAYMENTS</h3>
+                <h2 id="pendingPayments">0</h2>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+            <h2>MY SAVINGS PROGRESS</h2>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p id="progressText">0% completed</p>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>MY SAVINGS PLAN</h2>
+            <p id="planName">Loading...</p>
+            <p id="nextPayment">Next payment: Loading...</p>
+            <a href="change-plan.html" class="action-btn">CHANGE PLAN</a>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>EXTRA SAVINGS</h2>
+            <p>Boost your total savings with additional contributions whenever you wish.</p>
+            <p>Extra contributions are separate from your weekly payments and do not count as completed weeks.</p>
+            <a href="../payment.html?type=extra" class="action-btn">ADD EXTRA SAVINGS</a>
+        </section>
+
+        <section class="dashboard-section" id="redemptionSection">
+            <h2>SAVINGS REDEMPTION</h2>
+            <p id="redemptionEligibility">Checking redemption eligibility...</p>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>TOTAL APPROVED SAVINGS</h3>
+                    <h2 id="redemptionTotal">?0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>PREVIOUSLY REDEEMED</h3>
+                    <h2 id="redeemedTotal">?0</h2>
+                </div>
+                <div class="summary-card">
+                    <h3>AVAILABLE BALANCE</h3>
+                    <h2 id="availableRedemption">?0</h2>
+                </div>
+            </div>
+
+            <button class="action-btn" id="redeemSavingsButton" disabled>
+                REDEEM MY SAVINGS
+            </button>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>BIGMUBEE'S FASHION SHOP</h2>
+            <p>Discover our fashion collection and shop using your personal money, independently of your savings.</p>
+            <a href="../shop.html" class="action-btn">EXPLORE FASHION SHOP</a>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>MY FASHION ORDERS</h2>
+            <p>View your purchases, payment information and delivery progress.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order Date</th>
+                            <th>Products</th>
+                            <th>Order Type</th>
+                            <th>Delivery Details</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Order Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberOrders">
+                        <tr>
+                            <td colspan="7">Loading fashion orders...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>MY PAYMENT HISTORY</h2>
+            <p>Review your previous savings contributions and their approval status.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentHistory">
+                        <tr>
+                            <td colspan="3">Loading payment history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

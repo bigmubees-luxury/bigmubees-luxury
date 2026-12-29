@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Members | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at top, #211b0d, #090909 60%);
+            color: #f5f0e6;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .members-wrapper {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        .members-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding-bottom: 22px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(212,175,55,.4);
+        }
+
+        .members-header h1 {
+            color: #e5c46b;
+            font-size: clamp(24px, 4vw, 34px);
+            letter-spacing: .7px;
+        }
+
+        .members-header p {
+            color: #c9c2b3;
+            line-height: 1.7;
+        }
+
+        .members-header a {
+            display: inline-block;
+            padding: 12px 20px;
+            color: #171208;
+            background: linear-gradient(135deg,#f4d47e,#d4af37,#b58b25);
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        #membersMessage {
+            color: #e5c46b;
+            margin: 15px 0;
+            line-height: 1.7;
+        }
+
+        .members-table {
+            background: linear-gradient(145deg,#191816,#101010);
+            border: 1px solid rgba(212,175,55,.35);
+            border-radius: 15px;
+            padding: 20px;
+            overflow-x: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,.35);
+        }
+
+        .members-table table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .members-table th {
+            color: #e6c46d;
+            background: #211d14;
+            font-size: 12px;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        .members-table th,
+        .members-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #302c23;
+            line-height: 1.6;
+        }
+
+        .members-table td {
+            color: #e9e5dc;
+            font-size: 13px;
+        }
+
+        .members-table tbody tr:hover {
+            background: rgba(212,175,55,.06);
+        }
+
+        @media(max-width:600px) {
+            .members-wrapper {
+                padding: 18px 13px;
+            }
+
+            .members-table {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="members-wrapper">
+
+        <header class="members-header">
+            <div>
+                <h1>MEMBER MANAGEMENT</h1>
+                <p>View and monitor registered BIGMUBEE'S LUXURY members.</p>
+            </div>
+
+            <a href="dashboard.html">BACK TO DASHBOARD</a>
+        </header>
+
+        <p id="membersMessage">Loading members...</p>
+
+        <section class="members-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>FULL NAME</th>
+                        <th>EMAIL</th>
+                        <th>PHONE</th>
+                        <th>SAVINGS PLAN</th>
+                        <th>WEEKLY CONTRIBUTION</th>
+                        <th>TOTAL SAVINGS</th>
+                        <th>ACCOUNT STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="membersTableBody">
+                    <tr>
+                        <td colspan="7">Loading registered members...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-members.js"></script>
+</body>
+</html>

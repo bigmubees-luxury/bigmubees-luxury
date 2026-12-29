@@ -1,0 +1,342 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(ellipse at top, #211b0d, #090909 60%);
+        color: #f5f0e6;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .admin-wrapper {
+        max-width: 1250px;
+        margin: 30px auto;
+        padding: 25px;
+        box-sizing: border-box;
+    }
+
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 25px 0;
+        margin-bottom: 25px;
+        border-bottom: 1px solid rgba(212,175,55,.45);
+    }
+
+    .admin-header h1 {
+        margin: 0 0 10px;
+        font-size: clamp(25px, 4vw, 36px);
+        font-weight: 800;
+        letter-spacing: 1px;
+        background: linear-gradient(110deg,#f8df9b,#d4af37,#fff0bd);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .admin-header p {
+        color: #c9b77f;
+        font-size: 13px;
+        letter-spacing: 2px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .admin-header button {
+        padding: 13px 25px;
+        background: linear-gradient(135deg,#f4d47e,#d4af37,#b58b25);
+        color: #171208;
+        border: 1px solid #f3d98e;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .7px;
+        cursor: pointer;
+        transition: .25s ease;
+    }
+
+    .admin-header button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(212,175,55,.25);
+    }
+
+    #adminDashboardMessage {
+        color: #e5c46b;
+        margin: 15px 0;
+        line-height: 1.7;
+        font-size: 14px;
+    }
+
+    .admin-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+        gap: 18px;
+        margin: 28px 0 35px;
+    }
+
+    .admin-card {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg,#1c1a16,#101010);
+        border: 1px solid rgba(212,175,55,.35);
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.3);
+        transition: .25s ease;
+    }
+
+    .admin-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(#f7dc8b,#b58b25);
+    }
+
+    .admin-card:hover {
+        transform: translateY(-4px);
+        border-color: #d4af37;
+        box-shadow: 0 12px 28px rgba(212,175,55,.1);
+    }
+
+    .admin-card h3 {
+        color: #c9c2b3;
+        font-size: 12px;
+        letter-spacing: 1px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .admin-card h2 {
+        color: #e8c45d;
+        font-size: 29px;
+        font-weight: 800;
+        margin: 14px 0 0;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-section {
+        background: linear-gradient(145deg,#191816,#101010);
+        border: 1px solid rgba(212,175,55,.25);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 28px rgba(0,0,0,.3);
+    }
+
+    .admin-section h2 {
+        color: #e5bd50;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: .6px;
+        margin: 0 0 22px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid rgba(212,175,55,.2);
+    }
+
+    .admin-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+        gap: 15px;
+    }
+
+    .admin-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 58px;
+        padding: 15px;
+        box-sizing: border-box;
+        text-align: center;
+        background: linear-gradient(145deg,#242119,#171612);
+        border: 1px solid rgba(212,175,55,.4);
+        border-radius: 10px;
+        color: #e5c46b;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .25s ease;
+    }
+
+    .admin-links a:hover {
+        background: linear-gradient(135deg,#f4d47e,#d4af37);
+        color: #171208;
+        border-color: #f3d98e;
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(212,175,55,.18);
+    }
+
+    .admin-section table {
+        width: 100%;
+        min-width: 600px;
+        border-collapse: collapse;
+    }
+
+    .admin-section th {
+        background: #211d14;
+        color: #e6c46d;
+        font-size: 12px;
+        letter-spacing: .5px;
+        white-space: nowrap;
+    }
+
+    .admin-section th,
+    .admin-section td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #302c23;
+        line-height: 1.6;
+    }
+
+    .admin-section td {
+        color: #e9e5dc;
+        font-size: 13px;
+    }
+
+    .admin-section tbody tr:hover {
+        background: rgba(212,175,55,.06);
+    }
+
+    @media(max-width:600px) {
+        .admin-wrapper {
+            padding: 18px 13px;
+            margin: 12px auto;
+        }
+
+        .admin-header {
+            align-items: flex-start;
+        }
+
+        .admin-grid {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 12px;
+        }
+
+        .admin-card {
+            padding: 18px 14px;
+        }
+
+        .admin-card h3 {
+            font-size: 10px;
+        }
+
+        .admin-card h2 {
+            font-size: 23px;
+        }
+
+        .admin-section {
+            padding: 17px;
+        }
+
+        .admin-section h2 {
+            font-size: 16px;
+        }
+
+        .admin-links {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <main class="admin-wrapper">
+
+        <header class="admin-header">
+            <div>
+                <h1>ADMIN DASHBOARD</h1>
+                <p>BIGMUBEE'S LUXURY MANAGEMENT</p>
+            </div>
+
+            <button id="adminLogoutButton">LOGOUT</button>
+        </header>
+
+        <p id="adminDashboardMessage">Loading dashboard...</p>
+
+        <!-- SUMMARY CARDS -->
+        <section class="admin-grid">
+
+            <div class="admin-card">
+                <h3>TOTAL MEMBERS</h3>
+                <h2 id="totalMembers">0</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>PENDING PAYMENTS</h3>
+                <h2 id="pendingPayments">0</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>REJECTED PAYMENTS</h3>
+                <h2 id="rejectedPayments">0</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>CONFIRMED SAVINGS</h3>
+                <h2 id="totalSavings">&#8358;0</h2>
+            </div>
+
+        </section>
+
+        <!-- MANAGEMENT LINKS -->
+        <section class="admin-section">
+            <h2>MANAGEMENT CENTRE</h2>
+
+            <div class="admin-links">
+                <a href="members.html">Manage Members</a>
+                <a href="payments.html">Review Payments</a>
+                <a href="plans.html">Manage Savings Plans</a>
+                <a href="products.html">Manage Products</a>
+                <a href="orders.html">Manage Orders</a>
+                <a href="programme.html">Programme Settings</a>
+                <a href="reports.html">Financial Reports</a>
+            </div>
+        </section>
+
+        <!-- RECENT PAYMENTS -->
+        <section class="admin-section">
+            <h2>RECENT PAYMENT ACTIVITIES</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Amount</th>
+                        <th>Plan</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentPayments">
+                    <tr>
+                        <td colspan="5">Loading payment activities...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-dashboard.js"></script>
+
+</body>
+</html>
+
+
+
+

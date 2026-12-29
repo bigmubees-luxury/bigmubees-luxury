@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Contribution | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .payment-container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #111;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+        }
+
+        .payment-container h1,
+        .payment-container h2 {
+            color: #d4af37;
+            text-align: center;
+        }
+
+        .payment-info {
+            background: #1c1c1c;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            line-height: 2;
+        }
+
+        .payment-container label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #d4af37;
+        }
+
+        .payment-container input,
+        .payment-container select {
+            width: 100%;
+            padding: 13px;
+            background: #222;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+        }
+
+        .payment-container input[readonly] {
+            background: #333;
+            color: #d4af37;
+            cursor: not-allowed;
+        }
+
+        .payment-container button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #paymentMessage {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        #amountHelp {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="payment-container">
+
+        <h1>MAKE YOUR CONTRIBUTION</h1>
+        <p style="text-align:center;">
+            BIGMUBEE'S LUXURY 28-WEEK SAVINGS PROGRAMME
+        </p>
+
+        <div class="payment-info">
+            <h2>Bank Transfer Details</h2>
+
+            <p><strong>Account Name:</strong> Abdullahi Muhammad</p>
+            <p><strong>Bank:</strong> OPay</p>
+            <p><strong>Account Number:</strong> 9037307379</p>
+
+            <hr>
+
+            <p><strong>Your Selected Plan:</strong>
+                <span id="planName">Loading...</span>
+            </p>
+
+            <p><strong>Weekly Amount:</strong>
+                <span id="weeklyAmount">Loading...</span>
+            </p>
+        </div>
+
+        <form id="paymentForm">
+
+            <label for="paymentType">Payment Type</label>
+            <select id="paymentType" name="paymentType" required>
+                <option value="weekly">Weekly Contribution</option>
+                <option value="extra">Extra Savings</option>
+            </select>
+
+            <p id="amountHelp">
+                Weekly contributions must match your selected plan amount.
+            </p>
+
+            <label for="amount">Amount Paid (&#8358;)</label>
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                min="1"
+                step="1"
+                required
+            >
+
+            <label for="evidence">Upload Payment Evidence</label>
+            <input
+                type="file"
+                id="evidence"
+                name="evidence"
+                accept="image/*,.pdf"
+                required
+            >
+
+            <button type="submit" id="submitButton">
+                SUBMIT PAYMENT EVIDENCE
+            </button>
+
+            <p id="paymentMessage"></p>
+
+        </form>
+
+    </div>
+
+    <script src="js/payment.js"></script>
+
+</body>
+</html>

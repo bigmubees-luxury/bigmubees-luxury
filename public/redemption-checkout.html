@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Redemption | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="checkout">
+        <h1>SAVINGS REDEMPTION CHECKOUT</h1>
+        <p>Use your completed savings to purchase fashion items.</p>
+
+        <section class="checkout-section">
+            <h2>YOUR REDEMPTION ORDER</h2>
+            <div id="checkoutItems"></div>
+            <h2 id="checkoutTotal">TOTAL: ?0</h2>
+            <p id="availableBalance">Checking available savings...</p>
+        </section>
+
+        <section class="checkout-section">
+            <h2>DELIVERY INFORMATION</h2>
+
+            <form id="redemptionForm">
+                <label for="deliveryName">Recipient's Full Name</label>
+                <input type="text" id="deliveryName" required>
+
+                <label for="deliveryPhone">Delivery Phone Number</label>
+                <input type="tel" id="deliveryPhone" required>
+
+                <label for="deliveryAddress">Full Delivery Address</label>
+                <textarea id="deliveryAddress" rows="4" required></textarea>
+
+                <button type="submit" id="submitRedemption">
+                    SUBMIT REDEMPTION REQUEST
+                </button>
+            </form>
+
+            <p id="checkoutMessage"></p>
+        </section>
+    </main>
+
+    <script src="js/redemption-checkout.js"></script>
+</body>
+</html>

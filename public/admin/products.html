@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #080808;
+            color: #f5f0e6;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .products-wrapper {
+            width: min(1150px, 94%);
+            margin: 38px auto;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(214,173,88,.3);
+        }
+
+        .products-header h1 {
+            color: #d6ad58;
+            font-size: clamp(24px, 4vw, 34px);
+            letter-spacing: 1px;
+            margin: 0 0 10px;
+        }
+
+        .products-header p {
+            color: #aaa49a;
+            margin: 0;
+        }
+
+        .back-link {
+            color: #080808 !important;
+            background: linear-gradient(135deg, #f0d28c, #c49a43);
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .product-section {
+            background: linear-gradient(145deg, #191816, #101010);
+            border: 1px solid rgba(214,173,88,.25);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.3);
+        }
+
+        .product-section h2 {
+            color: #d6ad58;
+            font-size: 20px;
+            margin: 0 0 24px;
+        }
+
+        .product-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .product-section label {
+            color: #e6d4ad;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .product-section input,
+        .product-section textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            background: #0b0b0b;
+            color: #f5f0e6;
+            border: 1px solid rgba(214,173,88,.3);
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .product-section input:focus,
+        .product-section textarea:focus {
+            border-color: #d6ad58;
+            box-shadow: 0 0 0 2px rgba(214,173,88,.12);
+        }
+
+        .product-section textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .product-section input[type="file"] {
+            padding: 10px;
+        }
+
+        .product-section button {
+            padding: 13px 20px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #f0d28c, #c49a43);
+            color: #080808;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .product-section button:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .product-section button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #cancelProductEdit {
+            background: #39352d;
+            color: #f5f0e6;
+            margin-left: 8px;
+        }
+
+        .product-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .product-table table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .product-table th {
+            color: #f0d28c;
+            background: #242018;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 12px;
+            letter-spacing: .5px;
+        }
+
+        .product-table td {
+            padding: 14px 12px;
+            color: #e5e0d6;
+            border-bottom: 1px solid rgba(214,173,88,.14);
+            font-size: 14px;
+        }
+
+        .product-table tr:hover td {
+            background: rgba(214,173,88,.045);
+        }
+
+        .product-thumb {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 7px;
+            border: 1px solid rgba(214,173,88,.3);
+        }
+
+        .product-table button {
+            padding: 9px 12px;
+            margin: 3px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #f0d28c, #c49a43);
+            color: #080808;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .product-table .delete-product {
+            background: #8d2929 !important;
+            color: white !important;
+        }
+
+        #productsMessage {
+            color: #d6ad58;
+            margin: 16px 0 0;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 650px) {
+            .products-wrapper {
+                margin: 22px auto;
+            }
+
+            .product-section {
+                padding: 19px 14px;
+            }
+
+            .product-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="products-wrapper">
+
+        <header class="products-header">
+            <div>
+                <h1>PRODUCT MANAGEMENT</h1>
+                <p>Manage your BIGMUBEE'S LUXURY fashion collection.</p>
+            </div>
+
+            <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+        </header>
+
+        <section class="product-section">
+            <h2 id="formTitle">ADD NEW PRODUCT</h2>
+
+            <form id="productForm">
+                <input type="hidden" id="productId">
+
+                <div class="product-form-grid">
+
+                    <div class="form-group">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" placeholder="Enter product name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productPrice">Product Price (₦)</label>
+                        <input type="number" id="productPrice" min="1" step="0.01" placeholder="Enter price" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productCategory">Product Category</label>
+                        <input type="text" id="productCategory" placeholder="e.g. Sneakers, Joggers, Clothing" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productImage">Product Photo</label>
+                        <input type="file" id="productImage" accept="image/*">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="productDescription">Product Description</label>
+                        <textarea id="productDescription" placeholder="Describe the product..." required></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="saveProductButton">ADD PRODUCT</button>
+                <button type="button" id="cancelProductEdit" style="display:none;">CANCEL EDIT</button>
+
+            </form>
+
+            <p id="productsMessage"></p>
+        </section>
+
+        <section class="product-section">
+            <h2>YOUR FASHION COLLECTION</h2>
+
+            <div class="product-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PHOTO</th>
+                            <th>PRODUCT NAME</th>
+                            <th>PRICE</th>
+                            <th>CATEGORY</th>
+                            <th>AVAILABILITY</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productsTableBody">
+                        <tr>
+                            <td colspan="6">Loading products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-products.js"></script>
+</body>
+</html>

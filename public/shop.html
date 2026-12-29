@@ -1,0 +1,183 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .shop-page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 55px 25px;
+        }
+
+        .shop-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .shop-heading h1 {
+            color: #d4af37;
+            font-size: 34px;
+            letter-spacing: 1.5px;
+        }
+
+        .shop-heading p {
+            color: #bbb;
+            font-size: 15px;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .shop-card {
+            background: #111;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-6px);
+            border-color: #f1d36a;
+        }
+
+        .shop-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            background: #1a1a1a;
+        }
+
+        .shop-card-content {
+            padding: 20px;
+        }
+
+        .shop-card h3 {
+            color: #d4af37;
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+
+        .shop-card p {
+            color: #bbb;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .shop-price {
+            color: #fff;
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .shop-message {
+            text-align: center;
+            color: #d4af37;
+            padding: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .shop-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .shop-page {
+                padding: 35px 15px;
+            }
+
+            .shop-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shop-card img {
+                height: 260px;
+            }
+
+            .shop-heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="shop-page">
+        <div class="shop-heading">
+            <h1>OUR LUXURY COLLECTION</h1>
+            <p>Discover fashion pieces worth saving for.</p>
+        </div>
+
+        <section id="shoppingCart" style="background:#151515;border:1px solid #d4af37;border-radius:12px;padding:20px;margin-bottom:30px;">
+            <h2 style="color:#d4af37;margin-top:0;">MY SHOPPING CART</h2>
+            <div id="cartItems">
+                <p style="color:#bbb;">Your cart is currently empty.</p>
+            </div>
+            <h3 id="cartTotal" style="color:#d4af37;">TOTAL: ₦0</h3>
+            <button id="checkoutButton" class="action-btn" disabled>
+                PROCEED TO CHECKOUT
+            </button>
+        </section>
+        <div id="shopMessage" class="shop-message">
+            Loading our collection...
+        </div>
+
+        <div id="shopProducts" class="shop-grid"></div>
+    </main>
+
+    <script src="js/shop.js"></script>
+<footer class="site-footer">
+    <div class="footer-main">
+        <div class="footer-brand">
+            <h2>♛ BIGMUBEE'S <span>LUXURY</span></h2>
+            <p>Save Smart. Dress Luxuriously.</p>
+            <p>Making fashion more accessible through smart planning and structured savings.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>QUICK LINKS</h3>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="plans.html">Savings Plans</a>
+            <a href="shop.html">Shop Collection</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>YOUR ACCOUNT</h3>
+            <a href="register.html">Create Account</a>
+            <a href="login.html">Member Login</a>
+        </div>
+    </div>
+
+    <div class="footer-policy-links">
+        <h3>CUSTOMER POLICIES</h3>
+        <a href="terms.html">Terms and Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund-policy.html">Refund and Cancellation</a>
+        <a href="delivery-policy.html">Delivery and Shipping</a>
+        <a href="contact.html">Customer Support</a>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2027 BIGMUBEE'S LUXURY. All Rights Reserved.</p>
+        <p>YOUR STYLE. YOUR PACE. YOUR LUXURY.</p>
+    </div>
+</footer>
+</body>
+</html>
+
+
+
+
+

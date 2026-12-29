@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .checkout {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+        .checkout-section {
+            background: #151515;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+        h1, h2 { color: #d4af37; }
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #333;
+        }
+        .bank-details {
+            background: #211b0c;
+            border: 1px solid #8e7220;
+            padding: 18px;
+            border-radius: 8px;
+            line-height: 2;
+        }
+        .checkout input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 12px 0;
+        }
+        .checkout button {
+            background: #d4af37;
+            color: #111;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .checkout button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+        #checkoutMessage { color: #d4af37; }
+        @media(max-width:600px) {
+            .checkout { padding: 15px; }
+            .checkout-section { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="checkout">
+        <h1>SECURE CHECKOUT</h1>
+        <p>Complete your fashion purchase using your personal money.</p>
+
+        <section class="checkout-section">
+            <h2>YOUR ORDER</h2>
+            <div id="checkoutItems"></div>
+            <h2 id="checkoutTotal">TOTAL: ₦0</h2>
+        </section>
+
+        <section class="checkout-section">
+            <h2>DELIVERY INFORMATION</h2>
+
+<label for="deliveryName">Recipient's Full Name</label>
+<input type="text" id="deliveryName" placeholder="Enter recipient's full name" required>
+
+<label for="deliveryPhone">Delivery Phone Number</label>
+<input type="tel" id="deliveryPhone" placeholder="Enter phone number" required>
+
+<label for="deliveryAddress">Full Delivery Address</label>
+<textarea id="deliveryAddress" placeholder="Enter complete delivery address" rows="4" required>
+
+</textarea>
+<h2>BANK TRANSFER DETAILS</h2>
+            <p>Transfer the exact order amount to:</p>
+            <div class="bank-details">
+                Bank: OPay<br>
+                Account Name: Abdullahi Muhammad<br>
+                Account Number: 9037307379
+            </div>
+        </section>
+
+        <section class="checkout-section">
+            <h2>UPLOAD PAYMENT RECEIPT</h2>
+            <form id="checkoutForm">
+                <label for="paymentEvidence">Select your transfer receipt</label>
+                <input
+                    type="file"
+                    id="paymentEvidence"
+                    accept="image/jpeg,image/png,application/pdf"
+                    required
+                >
+                <button type="submit" id="submitOrderButton">
+                    SUBMIT ORDER AND PAYMENT
+                </button>
+            </form>
+            <p id="checkoutMessage"></p>
+        </section>
+    </main>
+
+    <script src="js/checkout.js"></script>
+</body>
+</html>
+

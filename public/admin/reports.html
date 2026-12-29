@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Reports | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #080808;
+            color: #f5f0e6;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .reports-wrapper {
+            width: min(1150px, 94%);
+            margin: 40px auto;
+        }
+
+        .reports-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 30px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(214,173,88,.3);
+        }
+
+        h1, h2 {
+            color: #d6ad58;
+        }
+
+        h1 {
+            font-size: clamp(24px, 4vw, 34px);
+            letter-spacing: 1px;
+            margin: 0 0 10px;
+        }
+
+        .reports-header p {
+            color: #aaa49a;
+            margin: 0;
+        }
+
+        .back-link {
+            background: linear-gradient(135deg, #f0d28c, #c49a43);
+            color: #080808 !important;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .report-card, .report-section {
+            background: linear-gradient(145deg, #191816, #101010);
+            border: 1px solid rgba(214,173,88,.25);
+            border-radius: 13px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.25);
+        }
+
+        .report-card {
+            transition: .2s ease;
+        }
+
+        .report-card:hover {
+            transform: translateY(-3px);
+            border-color: #d6ad58;
+        }
+
+        .report-card h3 {
+            color: #aaa49a;
+            font-size: 13px;
+            letter-spacing: .7px;
+            margin: 0;
+        }
+
+        .report-card h2 {
+            margin: 17px 0 0;
+            font-size: clamp(23px, 3vw, 30px);
+            overflow-wrap: anywhere;
+        }
+
+        .report-section {
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .report-section h2 {
+            font-size: 19px;
+            margin: 0 0 22px;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .report-actions button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #f0d28c, #c49a43);
+            color: #080808;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .report-actions button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        #reportsMessage {
+            color: #d6ad58;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 13px;
+            text-align: left;
+            border-bottom: 1px solid rgba(214,173,88,.14);
+            font-size: 14px;
+        }
+
+        th {
+            color: #f0d28c;
+            background: #242018;
+            font-size: 12px;
+            letter-spacing: .5px;
+        }
+
+        td {
+            color: #e5e0d6;
+        }
+
+        tr:hover td {
+            background: rgba(214,173,88,.045);
+        }
+
+        @media (max-width: 600px) {
+            .reports-wrapper {
+                margin: 22px auto;
+            }
+
+            .report-card, .report-section {
+                padding: 19px 15px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .reports-header a,
+            .report-actions {
+                display: none !important;
+            }
+
+            .report-card, .report-section {
+                background: white !important;
+                color: black !important;
+                border: 1px solid #999 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+
+            h1, h2, .report-card h3, th, td {
+                color: black !important;
+            }
+
+            th {
+                background: #eee !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="reports-wrapper">
+
+        <header class="reports-header">
+            <div>
+                <h1>FINANCIAL REPORTS</h1>
+                <p>BIGMUBEE'S LUXURY financial overview and performance.</p>
+            </div>
+
+            <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+        </header>
+
+        <div class="report-actions">
+            <button type="button" id="refreshReports">REFRESH REPORTS</button>
+            <button type="button" id="printReports">PRINT REPORT</button>
+        </div>
+
+        <p id="reportsMessage">Loading financial reports...</p>
+
+        <section class="report-grid">
+
+            <article class="report-card">
+                <h3>TOTAL MEMBERS</h3>
+                <h2 id="reportMembers">0</h2>
+            </article>
+
+            <article class="report-card">
+                <h3>TOTAL APPROVED SAVINGS</h3>
+                <h2 id="reportSavings">₦0</h2>
+            </article>
+
+            <article class="report-card">
+                <h3>PENDING PAYMENTS</h3>
+                <h2 id="reportPending">0</h2>
+            </article>
+
+            <article class="report-card">
+                <h3>REJECTED PAYMENTS</h3>
+                <h2 id="reportRejected">0</h2>
+            </article>
+
+        </section>
+
+        <section class="report-section">
+            <h2>RECENT FINANCIAL ACTIVITIES</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MEMBER</th>
+                            <th>AMOUNT</th>
+                            <th>SAVINGS PLAN</th>
+                            <th>STATUS</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportPayments">
+                        <tr>
+                            <td colspan="5">Loading financial activities...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-reports.js"></script>
+</body>
+</html>

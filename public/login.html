@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Login | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .login-container {
+            max-width: 450px;
+            margin: 70px auto;
+            padding: 35px;
+            background: #111;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+        }
+
+        .login-container h1 {
+            color: #d4af37;
+            text-align: center;
+        }
+
+        .login-container p {
+            text-align: center;
+        }
+
+        .login-container label {
+            display: block;
+            margin: 18px 0 7px;
+            color: #d4af37;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 13px;
+            background: #222;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-links {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .login-links a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        #loginMessage {
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>MEMBER LOGIN</h1>
+
+        <p>Welcome back to BIGMUBEE'S LUXURY.</p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                required
+                autocomplete="email"
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit" id="loginButton">
+                LOGIN
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+        <div class="login-links">
+            <p>Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+        </div>
+
+    </div>
+
+    <script src="js/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savings Plan Management | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #080808;
+            color: #f5f0e6;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .plans-wrapper {
+            width: min(1150px, 94%);
+            margin: 40px auto;
+        }
+
+        .plans-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(214,173,88,.3);
+        }
+
+        h1 {
+            color: #d6ad58;
+            font-size: clamp(23px, 4vw, 34px);
+            margin: 0 0 10px;
+            letter-spacing: 1px;
+        }
+
+        .plans-header p {
+            color: #aaa49a;
+            margin: 0;
+        }
+
+        .back-link {
+            color: #080808;
+            background: linear-gradient(135deg, #f0d28c, #c49a43);
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .plans-card {
+            background: linear-gradient(145deg, #191816, #101010);
+            border: 1px solid rgba(214,173,88,.25);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.3);
+        }
+
+        .plans-card h2 {
+            color: #d6ad58;
+            font-size: 20px;
+            margin: 0 0 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #e6d4ad;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            background: #0b0b0b;
+            color: #f5f0e6;
+            border: 1px solid rgba(214,173,88,.3);
+            border-radius: 7px;
+            padding: 13px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #d6ad58;
+            box-shadow: 0 0 0 2px rgba(214,173,88,.12);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 19px;
+            background: linear-gradient(135deg, #f0d28c, #c49a43);
+            color: #080808;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #cancelEditButton {
+            background: #39352d;
+            color: #f5f0e6;
+        }
+
+        .deactivate-button {
+            background: #8d2929 !important;
+            color: white !important;
+            margin-left: 8px;
+        }
+
+        #plansMessage {
+            color: #d6ad58;
+            margin: 18px 0 0;
+            line-height: 1.6;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        th {
+            color: #f0d28c;
+            background: #242018;
+            text-align: left;
+            padding: 15px 12px;
+            font-size: 13px;
+            letter-spacing: .5px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid rgba(214,173,88,.13);
+            color: #e5e0d6;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: rgba(214,173,88,.045);
+        }
+
+        td button {
+            padding: 9px 13px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .plans-wrapper {
+                margin: 22px auto;
+            }
+
+            .plans-card {
+                padding: 19px 14px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .plans-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="plans-wrapper">
+
+        <header class="plans-header">
+            <div>
+                <h1>SAVINGS PLAN MANAGEMENT</h1>
+                <p>Create and manage member savings plans.</p>
+            </div>
+            <a class="back-link" href="dashboard.html">← Back to Dashboard</a>
+        </header>
+
+        <section class="plans-card">
+            <h2 id="formTitle">CREATE NEW SAVINGS PLAN</h2>
+
+            <form id="planForm">
+                <input type="hidden" id="planId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="planName">Plan Name</label>
+                        <input type="text" id="planName" placeholder="e.g. Standard Plan" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weeklyAmount">Weekly Contribution (₦)</label>
+                        <input type="number" id="weeklyAmount" min="1" step="0.01" placeholder="Enter weekly amount" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="durationWeeks">Duration (Weeks)</label>
+                        <input type="number" id="durationWeeks" min="1" value="28" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Plan Description</label>
+                        <textarea id="description" placeholder="Enter a description for this savings plan..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="savePlanButton">CREATE PLAN</button>
+                    <button type="button" id="cancelEditButton" style="display:none;">CANCEL EDIT</button>
+                </div>
+            </form>
+
+            <p id="plansMessage"></p>
+        </section>
+
+        <section class="plans-card">
+            <h2>AVAILABLE SAVINGS PLANS</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PLAN NAME</th>
+                            <th>WEEKLY AMOUNT</th>
+                            <th>DURATION</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="plansTableBody">
+                        <tr>
+                            <td colspan="5">Loading savings plans...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-plans.js"></script>
+</body>
+</html>

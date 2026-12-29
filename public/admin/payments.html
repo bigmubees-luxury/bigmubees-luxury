@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Payments | BIGMUBEE'S LUXURY</title>
+    <link rel="stylesheet" href="../css/style.css">
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(ellipse at top, #211b0d, #090909 60%);
+        color: #f5f0e6;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .payments-wrapper {
+        max-width: 1300px;
+        margin: 30px auto;
+        padding: 25px;
+        box-sizing: border-box;
+    }
+
+    .payments-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        padding-bottom: 22px;
+        margin-bottom: 30px;
+        border-bottom: 1px solid rgba(212,175,55,.4);
+    }
+
+    .payments-header h1 {
+        color: #e5c46b;
+        font-size: clamp(25px,4vw,35px);
+        letter-spacing: .8px;
+    }
+
+    .payments-header p {
+        color: #c9c2b3;
+        line-height: 1.7;
+    }
+
+    .payments-header a {
+        display: inline-block;
+        padding: 13px 21px;
+        background: linear-gradient(135deg,#f4d47e,#d4af37,#b58b25);
+        color: #171208;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .payments-section {
+        background: linear-gradient(145deg,#191816,#101010);
+        border: 1px solid rgba(212,175,55,.35);
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.35);
+        overflow-x: auto;
+    }
+
+    .payments-section h2 {
+        color: #e5bd50;
+        font-size: 20px;
+        margin: 0 0 20px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid rgba(212,175,55,.2);
+    }
+
+    #paymentsMessage {
+        color: #e5c46b;
+        margin: 15px 0;
+        line-height: 1.7;
+    }
+
+    .payments-section table {
+        width: 100%;
+        min-width: 1050px;
+        border-collapse: collapse;
+    }
+
+    .payments-section th {
+        background: #211d14;
+        color: #e6c46d;
+        font-size: 12px;
+        letter-spacing: .5px;
+        white-space: nowrap;
+    }
+
+    .payments-section th,
+    .payments-section td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #302c23;
+        line-height: 1.6;
+    }
+
+    .payments-section td {
+        color: #e9e5dc;
+        font-size: 13px;
+    }
+
+    .payments-section tbody tr:hover {
+        background: rgba(212,175,55,.06);
+    }
+
+    .payments-section button {
+        border-radius: 7px;
+        padding: 9px 13px;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    @media(max-width:600px) {
+        .payments-wrapper {
+            padding: 18px 13px;
+        }
+
+        .payments-section {
+            padding: 16px;
+        }
+
+        .payments-section h2 {
+            font-size: 17px;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <main class="payments-wrapper">
+
+        <header class="payments-header">
+            <div>
+                <h1>PAYMENT REVIEW</h1>
+                <p>Verify member payment evidence.</p>
+            </div>
+
+            <a href="dashboard.html">BACK TO DASHBOARD</a>
+        </header>
+
+        <section class="payments-section">
+
+            <h2>Pending Payments</h2>
+
+            <p id="paymentsMessage">Loading pending payments...</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Amount</th>
+                        <th>Payment Type</th>
+                        <th>Plan</th>
+                        <th>Date</th>
+                        <th>Evidence</th>
+                        <th>Admin Note</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="paymentsTableBody">
+                    <tr>
+                        <td colspan="8">Loading payments...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="../js/admin-payments.js"></script>
+
+</body>
+</html>
+
+
+
