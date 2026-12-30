@@ -20,7 +20,7 @@ async function loadPlans() {
             const option = document.createElement("option");
             option.value = plan._id;
             option.textContent =
-                `${plan.name} - â‚¦${plan.weeklyAmount.toLocaleString()} weekly`;
+                `${plan.name} - \u20A6${plan.weeklyAmount.toLocaleString()} weekly`;
             planSelect.appendChild(option);
         });
 
